@@ -24,7 +24,35 @@
 }
 .site-study .views { align-self:start }
 .site-study .views figure { margin-top:0 }
-/* ICA. The same three positions compare the stair and the museum. */
+/* Stacked & Packed. Keep the opening sequence visible as a contact sheet. */
+.package-study { display:grid; gap:clamp(32px,4.6vw,92px) }
+.package-study .note { display:block }
+.package-study .note > div { display:grid; grid-template-columns:24% 1fr 1.22fr; gap:3.6vw; align-items:baseline }
+.package-study .note p { margin:0 }
+.package-steps,.package-drawings,.package-parts,.package-shell,.stair-assembly,.stair-plans { display:grid; gap:1.55vw; align-items:end }
+.package-drawings { grid-template-columns:repeat(3,minmax(0,1fr)); gap:3.6vw }
+.package-steps { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.package-shell { grid-template-columns:minmax(0,1.9fr) minmax(0,1fr); gap:4vw; align-items:center }
+.package-parts { grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.5fr)); align-items:start }
+.stair-assembly { grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:3.6vw; align-items:center }
+.stair-plans { gap:2vw }
+.stair-sections { max-width:77%; margin-inline:auto }
+.stair-halves { gap:1.55vw }
+@media (min-width:761px) and (max-width:950px) {
+  .strip .thumb { aspect-ratio:1 }
+  .strip .item { gap:.9vw }
+}
+@media (max-width:760px) {
+  .package-study .note > div { display:block }
+  .package-study .note p { margin-top:16px }
+  .package-steps,.package-drawings,.package-parts,.stair-plans { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 3vw }
+  .package-drawings > :last-child,.package-parts > :first-child { grid-column:1/-1; width:66%; margin-inline:auto }
+  .package-shell,.stair-assembly { grid-template-columns:minmax(0,1fr); gap:42px }
+  .package-shell > :last-child { width:74%; margin-inline:auto }
+  .stair-sections { max-width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3vw }
+  .stair-halves { gap:36px }
+}
+/* The stair and museum each have a row of assembly diagrams. */
 .joint-study { --seam:clamp(14px,2.35vw,44px); display:grid; gap:clamp(36px,3.9vw,74px) }
 .joint-row { display:grid; grid-template-columns:24% repeat(3,minmax(0,1fr)); gap:var(--seam); align-items:end }
 .joint-row .note { align-self:center; display:block }

@@ -89,7 +89,7 @@ body[data-mode="works"] {
 .diagram { align-self:end; grid-area:3/1/5/2; display:grid; width:100%; padding-top:25px; cursor:zoom-in; grid-template-rows:auto var(--capt) }
 .trace { display:block; overflow:hidden; height:clamp(100px,min(19svh,13vw),245px); width:100% }
 .trace img { height:100%; object-fit:cover; object-position:center 61% }
-.trace :is(.fantova-section,.library-section,.ica-sections) { object-fit:contain; object-position:left bottom }
+.trace :is(.fantova-section,.library-section,.ica-sections,.stack-exploded) { object-fit:contain; object-position:left bottom }
 .trace .ica-sections { max-height:15svh; margin-top:auto }
 .credit,.hero-credit,.hero-credit button,.pager,.folio { display:flex; align-items:center }
 .credit { justify-content:space-between }
@@ -103,13 +103,13 @@ body[data-mode="works"] {
 .folio { gap:13px; line-height:1; color:var(--gray); font-size:clamp(13px,1vw,18px); font-variant-numeric:tabular-nums }
 .page-no { color:var(--ink) }
 .pager svg { width:clamp(22px,1.9vw,38px); transition:transform .25s }
-.strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(20px,2.3vw,46px); margin-top:var(--strip-gap); padding-bottom:var(--bottom) }
+.strip { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(16px,1.85vw,38px); margin-top:var(--strip-gap); padding-bottom:var(--bottom) }
 .item { position:relative; display:flex; align-items:center; gap:clamp(12px,1.2vw,24px); padding-top:var(--strip-pad); border-top:1px solid var(--line) }
 .item::before { position:absolute; top:-2px; left:0; content:""; height:3px; width:0; background:var(--ink); transition:width .28s }
 .item[aria-pressed="true"]::before { width:100% }
 .thumb { display:block; height:var(--thumb); aspect-ratio:1.45; overflow:hidden; flex-shrink:0 }
 .thumb img { height:100%; object-fit:cover; transition:transform .4s }
-.item:nth-child(2) img { object-position:50% 30% }
+.item[data-slide="2"] img { object-position:50% 30% }
 .ordinal { display:block; font-size:clamp(11px,.85vw,16px); color:var(--gray); letter-spacing:.03em; margin-bottom:.53em }
 .item-title { display:block; font-size:clamp(14px,1.14vw,24px); letter-spacing:-.025em; line-height:1.14; text-wrap:balance }
 @media (hover:hover) {
@@ -305,7 +305,7 @@ footer a,footer button { display:flex; align-items:center; gap:.85em; min-height
   .label { display:block; padding-top:9px }
   .ordinal { margin:0 }
   .item-title { display:none }
-  /* Keep all four shortcuts within reach before the linework. */
+  /* Keep all shortcuts within reach before the linework. */
   main:has(.showcase) { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto var(--capt) auto auto auto }
   .showcase { display:contents }
   .strip { grid-row:5; margin-top:var(--strip-gap); padding-bottom:0 }

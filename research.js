@@ -21,6 +21,19 @@ const essays = {
       }
     ]
   },
+  "stacked-and-packed": {
+    "title": "Stacked, Packed, and Strapped",
+    "paragraphs": [
+      "In the packaging process, all components can be removed and easily stored, then reassembled into the original packaging. A tape measure is integrated into the opening and packing process, connecting the previously independent systems into a unified packaging system.",
+      "The space consists of scattered volumes and boxes, connected by vertical and horizontal locking pieces, stringing them together to form the space. The diagrams trace this transformation—from a closed object to an assembled spatial system—while the section model reveals how enclosure, structure, and movement remain inseparable."
+    ],
+    "sources": [
+      {
+        "label": "Penn Weitzman · Extended ICA",
+        "url": "https://www.design.upenn.edu/node/26493"
+      }
+    ]
+  },
   "packaging-the-exhibition": {
     "title": "The View from the Landing",
     "paragraphs": [
