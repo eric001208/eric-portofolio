@@ -1,0 +1,105 @@
+/* Information and contact */
+.email { display:inline-flex; width:fit-content; align-items:center; gap:.8em; letter-spacing:-.023em }
+.email .open { width:.84em; transition:transform .2s }
+.email:hover .open { transform:translate(2px,-2px) }
+.home-contact { display:grid; grid-template-columns:1fr auto; align-items:center; padding-top:0 }
+.home-contact .rule { grid-column:1/-1; margin-bottom:1em }
+.home-contact a { width:fit-content }
+.home-contact .email { font-size:1.18em }
+.more:has(+ .home-contact) { margin-bottom:clamp(70px,7vw,160px) }
+.about { display:grid; grid-template-columns:minmax(0,36%) minmax(0,1fr); grid-template-rows:auto 1fr;
+  column-gap:var(--gap); row-gap:clamp(44px,4vw,88px); padding-bottom:var(--margin) }
+.about-copy .eyebrow { margin-bottom:clamp(34px,4vw,75px) }
+.about-copy p { max-width:32em; margin-top:1.05em }
+.about-copy .bio-lead { font:350 clamp(20px,1.58vw,34px)/1.32 var(--display); letter-spacing:-.017em; margin:1.15em 0 1.35em }
+.about-copy a { text-decoration:underline; text-decoration-thickness:1px; text-decoration-color:var(--line); text-underline-offset:.18em }
+.about-copy a:hover { text-decoration-color:currentColor }
+.about figure { grid-area:1/2/3/3; align-self:center }
+.about figcaption { justify-content:flex-end }
+#contact { align-self:end; margin-bottom:1.5em }
+#contact h2 { margin:1.4em 0 .8em }
+#contact .email { font:350 clamp(24px,2.08vw,42px)/1.3 var(--display);
+  min-height:44px; border-bottom:1px solid; padding-bottom:.1em }
+.footer-about:hover,.home-contact a:first-of-type:hover { text-decoration:underline; text-underline-offset:.23em }
+/* Read the drawing in the same frame at every level. */
+.annotated { display:grid; grid-template-columns:minmax(0,29%) minmax(0,1fr); grid-template-rows:auto 1fr; column-gap:var(--gap) }
+.annotated .floor-head { display:block; margin:0 }
+.annotated .floor-head h2 { margin:clamp(23px,2vw,40px) 0 .7em }
+.annotated .floor-head [role=group] { display:flex; gap:clamp(4px,.6vw,16px); margin-left:-.55em }
+.annotated .floor-head button { padding:0 .5em; width:auto; min-width:44px; font-size:clamp(19px,1.6vw,36px) }
+.annotated .floor-head button[aria-pressed=true]::before { width:auto; left:.5em; right:.5em }
+.bubble-library .annotated .floor-head button { font-size:clamp(16px,1.32vw,29px) }
+.annotated .plan-stage { grid-area:1/2/3/3; align-self:start }
+.annotated figcaption,.cut-pair figcaption { justify-content:space-between; align-items:baseline; gap:1em }
+.annotated .floor-copy { margin-top:clamp(40px,5.6vw,120px) }
+.floor-copy h3 { font:350 clamp(21px,1.78vw,39px)/1.12 var(--display); letter-spacing:-.024em; margin:0 }
+.floor-copy p { color:#41413e; margin-top:1em; max-width:25em }
+.annotated .scale { width:14.74% }
+.cut-pair .scale { width:10.6655% }
+.site-study .read-plate { margin-top:1em }
+/* Full frames for the counterviews, rooms and drawings. */
+.outer-inner { margin-inline:6.2%; gap:clamp(24px,2.6vw,56px) }
+.interiors > div,.unit-studies > div { display:flex; flex-direction:column; gap:clamp(22px,2.8vw,58px); justify-content:space-between }
+.interiors .note,.panel-study .note { display:block }
+.unit-studies { margin-inline:4.5%; column-gap:9% }
+.unit-studies figure { margin-inline:3% }
+.cut-pair > div { display:grid; align-items:center; grid-template-columns:minmax(0,29%) minmax(0,1fr); gap:var(--gap) }
+.cut-pair > div + div { margin-top:clamp(64px,6vw,120px) }
+.panel-study { display:grid; grid-template-columns:minmax(0,24%) minmax(0,1.1fr) minmax(0,1fr); gap:4%; align-items:center }
+.panel-study figure { align-self:end }
+.library-cuts figure + figure { margin-top:clamp(60px,7.5vw,162px) }
+/* Long sections, room plans and vertical views keep their native framing in their respective filters. */
+.archive[data-filter=Drawings] [data-project=aau-callowhill] .plates { grid-template-columns:repeat(12,minmax(0,1fr)); align-items:end }
+.archive[data-filter=Drawings] [data-project=aau-callowhill] figure { grid-column:span 3 }
+.archive[data-filter=Drawings] [data-project=aau-callowhill] figure:first-child { grid-column:3/11 }
+.archive[data-filter=Drawings] [data-project=aau-callowhill] figure:has([class^="aau-unit-"],.aau-section-b,.aau-section-c) { grid-column:span 6 }
+.archive[data-filter=Drawings] [data-project=aau-callowhill] figure:nth-last-child(-n+3) { grid-column:span 4 }
+.archive[data-filter=Drawings] [data-project=aau-callowhill] .enlarge { aspect-ratio:auto }
+.archive[data-filter=Drawings] [data-project=aau-callowhill] .enlarge img { position:static; height:auto }
+@media(min-width:761px) and (max-width:1030px) {
+  .mast .long,.mast .tiles { display:none }
+  .about { grid-template-columns:minmax(0,42%) minmax(0,1fr) }
+  .about figure { align-self:start }
+  .about-copy .bio-lead { font-size:19px }
+  .annotated { grid-template-columns:minmax(0,33%) minmax(0,1fr) }
+  .annotated .floor-head [role=group] { gap:2px }
+  .annotated .floor-copy { margin-top:25px }
+  .panel-study { grid-template-columns:1fr 1fr; gap:40px }
+  .panel-study .note { grid-column:1/-1 }
+}
+@media(max-width:760px) {
+  .primary { gap:clamp(14px,3.9vw,27px); font-size:clamp(12px,3.36vw,16px) }
+  .identity { font-size:clamp(17px,4.86vw,25px) }
+  .about { display:flex; flex-direction:column; gap:38px; padding-bottom:46px }
+  .about-copy .eyebrow { margin-bottom:28px }
+  .about-copy .bio-lead { font-size:clamp(19px,4.8vw,25px); margin-block:1em }
+  .about figure,#contact { width:100%; margin:0 }
+  .about figcaption { justify-content:flex-start }
+  .home-contact { grid-row:8; padding-bottom:30px }
+  .home-contact a { font-size:13px }
+  .home-contact .email { font-size:15px }
+  footer:has(.footer-about) { display:grid; grid-template-columns:1fr auto }
+  .footer-about { grid-area:2/1 }
+  footer:has(.footer-about) button { grid-area:1/2 }
+  .annotated { display:block }
+  .annotated .floor-head [role=group] { margin-bottom:26px; gap:8px }
+  .annotated .floor-head h2 { margin-bottom:.4em }
+  .annotated .floor-copy { margin-top:30px }
+  .floor-copy p { margin-top:.65em; max-width:34em }
+  .unit-studies,.outer-inner { margin-inline:0 }
+  .unit-studies figure { margin:0 }
+  .cut-pair > div,.panel-study { grid-template-columns:minmax(0,1fr); gap:28px }
+  .cut-pair > div + div { margin-top:64px }
+  .panel-study { gap:42px }
+  .site-study .read-plate { margin-top:.4em }
+  .archive[data-filter=Drawings] [data-project=aau-callowhill] figure { grid-column:span 6 }
+  .archive[data-filter=Drawings] [data-project=aau-callowhill] figure:is(:first-child,:nth-last-child(-n+3),:has(.aau-section-b,.aau-section-c)) { grid-column:1/-1 }
+}
+@media(max-width:414px) {
+  .primary sup { display:none }
+}
+@media(max-width:360px) {
+  .primary { gap:13px; font-size:12px }
+  .identity { font-size:16px }
+  .home-contact .email { font-size:14px }
+}

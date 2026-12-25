@@ -1,0 +1,102 @@
+/* Chapter links and photographic sequences */
+.chapter-index { margin-top:clamp(44px,5vw,100px); display:grid; align-items:baseline; grid-template-columns:24% 1fr; column-gap:3.6vw }
+.chapter-index div { display:flex; flex-wrap:wrap; gap:0 clamp(24px,3.1vw,68px) }
+.chapter-index button { min-height:44px; font-size:var(--nav); letter-spacing:-.012em }
+.chapter-index button:hover { text-decoration:underline; text-underline-offset:5px }
+.chapter-index + .research { margin-top:clamp(16px,1.6vw,36px) }
+.spread { scroll-margin-block-start:clamp(30px,4vw,90px) }
+.spread:focus { outline:none }
+.project { --interval:clamp(40px,4.7vw,106px); --seam:clamp(16px,1.85vw,46px) }
+.study-text,.paired-study,.paired-views,.fold-study,.rooms,.arlington-views,.garden-views {
+  display:grid; gap:var(--gap); align-items:center; grid-template-columns:minmax(0,30%) minmax(0,1fr)
+}
+.paired-views { grid-template-columns:1fr 1fr; gap:var(--seam); align-items:start }
+.paired-study { grid-template-columns:30% 1fr 1fr; gap:var(--seam); align-items:start }
+.paired-study .note { display:block; margin-right:2vw }
+.aau-site-models,.aau-models .pair,.bubble-models { gap:var(--seam) }
+.aau-site-models { margin-block:var(--interval) 0 }
+.aau-models .paired-views { grid-template-columns:9fr 16fr; margin:var(--interval) 0 }
+.aau-models .note { display:block }
+.aau-models .note > div { display:grid; grid-template-columns:1fr 1.78fr; gap:var(--seam) }
+.aau-models .note p { margin:0 }
+.ica-diagrams .trio { row-gap:var(--interval) }
+.floor-plans.trio { margin-inline:0; column-gap:3.7vw }
+.floor-plans .plan-head { gap:1.5vw }
+.floor-plans h2 { font-size:clamp(20px,1.8vw,40px) }
+.floor-plans .plan img { object-fit:contain }
+.ica-facade { margin-inline:5% }
+.collages .paired-views { grid-template-columns:1fr 2fr; gap:1vw }
+.collages .study-text,.library-cuts .paired-views { margin-top:var(--interval) }
+.library-cuts .paired-views { align-items:end; grid-template-columns:2.43fr 2fr }
+.bubble-models { margin-inline:6% }
+.village { margin-inline:7% }
+.fold-study { grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); align-items:end }
+.fold-study .note,.rooms .note,.garden-views .note,.collages .note { display:block }
+.fold-study .note,.rooms .note,.garden-views .note { margin-bottom:var(--interval) }
+.fold-study figure + figure,.terrain figure + figure,.arlington-views figure + figure { margin-top:var(--interval) }
+.slope-models { grid-template-columns:1fr 1.192fr }
+.rooms,.garden-views { grid-template-columns:minmax(0,2fr) minmax(0,3fr) }
+.garden-views { margin-inline:4% }
+.arlington-views { grid-template-columns:minmax(0,2fr) minmax(0,3fr) }
+.bookcase .paired-views { grid-template-columns:1fr 1fr 1.5fr; margin-top:var(--interval) }
+@media(min-width:761px){
+  .outer-inner { grid-template-columns:1.552fr 1fr }
+  .interiors { grid-template-columns:.971fr 1fr }
+  .collages .paired-views,.aau-models .paired-views,.slope-models,.bookcase .paired-views { align-items:start }
+}
+@media(min-width:761px) and (max-width:1024px){
+  .chapter-index { grid-template-columns:28% 1fr }
+  .paired-study { grid-template-columns:1fr 1fr }
+  .paired-study .note { grid-column:1/-1; margin:0 0 20px }
+  .floor-plans .plan-head { flex-direction:column; align-items:start }
+  .floor-plans .plan-head h2 { min-height:2.2em }
+}
+@media(max-width:760px){
+  .chapter-index { display:block; margin-top:38px }
+  .chapter-index div { margin-top:5px; gap:0 5vw }
+  .chapter-index button { font-size:clamp(13px,3.45vw,17px) }
+  .project { --seam:14px }
+  .paired-study,.study-text,.fold-study,.rooms,.garden-views,.arlington-views { grid-template-columns:minmax(0,1fr); gap:36px }
+  .paired-study .note { margin:0 }
+  .village,.garden-views,.bubble-models,.ica-facade { margin-inline:0 }
+  .paired-views,.aau-models .paired-views,.bookcase .paired-views,.library-cuts .paired-views { grid-template-columns:minmax(0,1fr) }
+  .paired-views,.aau-site-models,.aau-models .pair,.bubble-models { gap:32px }
+  .aau-models .note > div { display:block }
+  .aau-models .note p { margin-top:15px }
+  .aau-models .paired-views { margin-top:32px }
+  .floor-plans .plan-head { gap:24px }
+  .floor-plans h2 { font-size:25px }
+  .collages .paired-views { grid-template-columns:minmax(0,1fr); gap:32px }
+  .collages figure:has(.library-inside) { width:80%; margin-inline:auto }
+  .ica-diagrams .trio { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:4vw }
+  .ica-diagrams figcaption .caption { font-size:10px }
+  .fold-study > figure,.arlington-views > figure { width:86%; margin:auto }
+  .paired-study { grid-template-columns:1fr 1fr; column-gap:var(--seam) }
+  .paired-study .note { grid-column:1/-1 }
+}
+
+/* Full-frame archive. The All view retains its compact contact sheet. */
+.archive[data-filter] .shelf .plates.sequenced { display:flex; flex-direction:column; gap:clamp(42px,4.5vw,98px) }
+.image-row { display:flex; gap:clamp(14px,1.55vw,34px); align-items:start; justify-content:center }
+.image-row figure { flex:var(--ratio) 1 0; min-width:0 }
+.image-row figure:only-child { max-width:78% }
+.image-row figure:has(.arlington-landing) { max-width:60% }
+.image-row figure:has(.fantova-section,.fantova-landscape,.house-section-long,.house-section-short) { max-width:100% }
+.archive[data-filter] .shelf .sequenced .image-row figure .enlarge { aspect-ratio:auto }
+.archive[data-filter] .shelf .sequenced .image-row figure img { position:static; height:auto; transform:none }
+.archive[data-filter="All"] .plates [data-medium="Drawings"] img { object-fit:contain }
+@media(max-width:760px) {
+  .archive[data-filter] .shelf .plates.sequenced { gap:28px }
+  .sequenced .image-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 3vw; align-items:end }
+  .sequenced .image-row figure { max-width:100%; width:100% }
+  .sequenced .image-row figure:last-child:nth-child(odd),
+  .sequenced .image-row figure:has(.library-outside,.library-inside,.library-elevation,.library-street,.arlington-model,.arlington-stair,.arlington-atrium,.arlington-exploded) { grid-column:1/-1 }
+  .archive[data-filter=Drawings] :is([data-project="house-between-garden"],[data-project="fantova-nexus"]) .image-row { grid-template-columns:minmax(0,1fr) }
+  .archive[data-filter=Renderings] :is([data-project="aau-callowhill"],[data-project="house-between-garden"]) .image-row { grid-template-columns:minmax(0,1fr) }
+  .archive[data-filter=Models] [data-project="aau-callowhill"] .image-row:last-child { grid-template-columns:9fr 16fr; align-items:start }
+  .archive[data-filter=Models] [data-project="packaging-the-exhibition"] .image-row:first-child { grid-template-columns:1fr }
+}
+@media(max-width:415px){
+  .chapter-index div { justify-content:space-between; gap:0 8px }
+  .chapter-index button { font-size:clamp(12px,3.36vw,14px) }
+}

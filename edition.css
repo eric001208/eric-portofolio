@@ -1,0 +1,116 @@
+/* The first spread stays with the four selected projects. */
+.primary sup { font-size:.63em; line-height:0; margin-left:.32em; vertical-align:super; letter-spacing:0 }
+.more { margin:clamp(70px,7vw,168px) 0 var(--spread-gap) }
+.more-head,.more-meta,.floor-head { display:flex; align-items:baseline; justify-content:space-between }
+.more-head { margin-bottom:clamp(30px,3.1vw,60px) }
+.more-head h2 { font-size:clamp(33px,3vw,60px); letter-spacing:-.035em }
+.trio { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.3vw,46px) }
+.more-meta { align-items:center; justify-content:flex-start; gap:1.4em; padding:1.65em 0;
+  font-size:clamp(11px,.8vw,15px); color:var(--gray); letter-spacing:.075em; text-transform:uppercase }
+.more-meta > span,.more-meta svg { color:var(--ink) }
+.more-meta .icon { margin-left:auto; width:1.5em; transition:transform .3s }
+.more-image { display:block; aspect-ratio:4/3; overflow:hidden }
+.more-image img { height:100%; object-fit:cover; transition:transform .5s }
+.more h3 { margin:.7em 0 0; font:350 clamp(21px,1.9vw,40px)/1.14 var(--display); letter-spacing:-.025em }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .more a:hover .more-image img { transform:scale(1.025) }
+  .more a:hover .open { transform:translate(2px,-2px) }
+}
+/* Research has its own reading measure, independent of the image proportions. */
+.research { --gutter:clamp(28px,3.6vw,86px); --rail:24%; margin-top:clamp(74px,7.6vw,160px) }
+.research summary,.reading-grid { display:grid; grid-template-columns:var(--rail) minmax(0,1fr); column-gap:var(--gutter) }
+.research summary { cursor:pointer; align-items:center; list-style:none; padding:1px 0 clamp(23px,2.1vw,46px); position:relative; -webkit-tap-highlight-color:transparent }
+.research summary::-webkit-details-marker { display:none }
+.research summary:focus-visible { outline:2px solid; outline-offset:4px }
+.research summary .rule { grid-column:1/-1; margin-bottom:clamp(24px,2.45vw,55px) }
+.essay-heading { padding-right:1.4em; font:350 clamp(28px,2.65vw,56px)/1.08 var(--display); letter-spacing:-.032em; text-wrap:balance }
+.research .toggle { grid-area:2/2; justify-self:end; width:1.25rem; height:1.25rem; position:relative }
+.research .toggle::before,.research .toggle::after { content:""; position:absolute; width:100%; height:1px; top:50%; background:var(--ink) }
+.research .toggle::after { transform:rotate(90deg) }
+.research[open] .toggle::after { display:none }
+.essay-heading { grid-area:2/2 }
+.research-text { grid-area:1/2; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gutter) }
+.research-text > div { display:flex; flex-direction:column; gap:.75em; align-items:flex-start }
+.read-plate { display:flex; align-items:center; gap:.76em; font-size:clamp(13px,.96vw,19px); line-height:1.35; min-height:44px; margin-top:auto; cursor:zoom-in }
+.read-plate .icon { width:1.1em }
+.read-plate:hover { text-decoration:underline; text-underline-offset:.23em }
+.research-text p { font-size:clamp(16px,1.2vw,24px); line-height:1.55; letter-spacing:-.012em; color:#30302f; max-width:48ch }
+.research-sources { grid-area:1/1; padding-top:.32em; color:var(--gray); font-size:clamp(12px,.9vw,18px) }
+.research-sources .micro { display:block; margin-bottom:.6em }
+.research-sources a { display:block; width:fit-content; padding:.45em 0; line-height:1.4 }
+.research-sources .icon { display:inline-block; width:.86em; margin-left:.26em; vertical-align:-.07em }
+.research-sources a:hover { color:var(--ink); text-decoration:underline; text-underline-offset:.25em }
+.research + .spread { margin-top:clamp(65px,8vw,160px) }
+.research:not([open]) + .spread { margin-top:clamp(24px,3.5vw,62px) }
+/* Additional sheets. */
+.joint-study { display:grid; grid-template-columns:29% 1fr 1fr; gap:3.6vw; align-items:center }
+.joint-study .note { grid-template-columns:1fr }
+.joint-study .ica-locking { aspect-ratio:1.1; object-fit:cover; object-position:50% 100% }
+.joint-study .ica-joints { aspect-ratio:1.1; object-fit:cover; object-position:50% 60% }
+.arlington-library .opening figure { width:min(100%,max(520px,78svh)) }
+.house-between-garden .opening figure { width:min(100%,max(625px,95svh)) }
+.diagram-study .note,.fabrication .note,.long-house .note { display:block }
+.diagram-study .note > div,.fabrication .note > div,.long-house .note > div { display:grid; grid-template-columns:24% 1fr 1fr; gap:3.6vw; align-items:baseline }
+.diagram-study .note p,.fabrication .note p,.long-house .note p { margin:0 }
+.diagram-study .trio,.fabrication .trio,.long-house > figure { margin-top:clamp(35px,4vw,80px) }
+.long-house .mark { display:none }
+.facing,.installation { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:var(--gap); align-items:end }
+.installation { grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) }
+.facing .note,.installation .note { margin-bottom:clamp(32px,3vw,65px) }
+.floor-head { align-items:center; margin:clamp(18px,2vw,45px) 0 }
+.floor-head button { position:relative; text-align:center; width:clamp(45px,4.8vw,92px); height:2.4em; min-height:44px;
+  font:350 clamp(20px,1.8vw,36px)/1 var(--display); letter-spacing:-.025em; color:var(--gray); font-variant-numeric:tabular-nums }
+.floor-head button[aria-pressed=true],.floor-head button:hover { color:var(--ink) }
+.floor-head button[aria-pressed=true]::before { content:""; width:1.24em; height:2px; position:absolute; bottom:.14em; left:calc(50% - .62em); background:currentColor }
+.arlington-library .plan-stage { width:75%; margin-inline:auto }
+.plan-stage figure[hidden] { display:none }
+.plates [data-medium="Drawings"] img,.plates img.arlington-model { object-fit:contain }
+.list-drawing img { max-height:11.8vw; object-fit:contain }
+.list-drawing .assembly-interior { object-fit:cover; aspect-ratio:2.12 }
+.archive[data-filter="Photographs"] .plates { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.archive[data-filter="Photographs"] .plates .enlarge { aspect-ratio:1 }
+@media (max-width:1080px) {
+  .research { --rail:28% }
+  .research-text { grid-template-columns:1fr; gap:1.2em }
+  .research-text p { max-width:63ch }
+  .diagram-study .note > div,.fabrication .note > div,.long-house .note > div { grid-template-columns:20% 1fr 1.35fr }
+  .archive .collection-title { display:block }
+  .archive .filters { margin:1.45em 0 0 .85em }
+}
+@media (max-width:760px) {
+  .more { grid-row:7; margin:45px 0 70px; min-width:0 }
+  .more-head h2 { font-size:29px }
+  .trio { grid-template-columns:minmax(0,1fr); gap:45px }
+  .more-meta { padding:1.4em 0 }
+  .more h3 { font-size:25px }
+  .research { margin-top:55px }
+  .research summary,.reading-grid { display:block }
+  .research summary { padding-bottom:18px }
+  .research summary .rule { margin-bottom:18px }
+  .essay-heading { display:block; font-size:clamp(25px,6.6vw,33px); margin-top:11px; text-wrap:pretty }
+  .research .toggle { position:absolute; top:19px; right:0; width:16px; height:16px }
+  .research-text p { line-height:1.5; font-size:var(--body) }
+  .research-sources { margin-top:22px; font-size:13px }
+  .research-sources a { padding:.7em 0 }
+  .research-sources .micro { margin-bottom:.3em }
+  .research + .spread { margin-top:55px }
+  .arlington-library .plan-stage { width:100% }
+  .facing,.installation { grid-template-columns:minmax(0,1fr); gap:44px }
+  .diagram-study .note > div,.fabrication .note > div,.long-house .note > div { display:block }
+  .diagram-study .note p,.fabrication .note p,.long-house .note p { margin-top:16px }
+  .floor-head h2 { font-size:24px }
+  .archive .filters { justify-content:space-between; margin:20px 0 -12px .8em; gap:0; font-size:14px }
+  .research-text > div { gap:.35em }
+  .joint-study { grid-template-columns:minmax(0,1fr); row-gap:34px }
+  .archive[data-filter="Photographs"] .plates { grid-template-columns:1fr }
+  .archive[data-filter="Photographs"] .plates .enlarge { aspect-ratio:auto; display:block }
+  .archive[data-filter="Photographs"] .plates img { position:static; height:auto }
+}
+@media (max-width:510px) {
+  .archive .filters { display:grid; grid-template-columns:max-content max-content max-content; padding-right:2vw }
+  .archive .filters a:first-child { grid-row:1/3; align-self:start }
+}
+@media (max-width:360px) {
+  .primary sup { display:none }
+  .archive .filters { font-size:13px }
+}

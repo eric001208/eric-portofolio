@@ -1,0 +1,131 @@
+html:has(#art-viewer[open]), html:has(#art-viewer[open]) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+#art-viewer::backdrop { background: white; }
+#art-viewer {
+  --av-edge: clamp(16px, 3.4vw, 68px);
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: env(safe-area-inset-top) max(var(--av-edge), env(safe-area-inset-right))
+    env(safe-area-inset-bottom) max(var(--av-edge), env(safe-area-inset-left));
+  background: white;
+  overflow: hidden;
+  color: #151515;
+  font-family: var(--sans, Arial, sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+#art-viewer[open] { display: flex; flex-direction: column; }
+#art-viewer :is(.av-head, .av-tools, .av-set, #av-title) {
+  display: flex;
+  align-items: center;
+}
+#art-viewer :is(.av-head, .av-tools) {
+  justify-content: space-between;
+  min-height: clamp(62px, 9vh, 95px);
+  flex: none;
+}
+#art-viewer .av-head { gap: 12px; }
+#art-viewer #av-title { gap: 18px; padding: 9px 0; }
+#art-viewer .av-project { font-size: 18px; letter-spacing: -.025em; }
+#art-viewer .av-caption {
+  font-size: 11px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #525252;
+}
+#art-viewer .av-caption::before { content: "/"; margin-right: 18px; }
+#art-viewer button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 44px;
+  flex: none;
+  border: none;
+  background: none;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#art-viewer button:focus-visible { outline: 1px solid; outline-offset: -3px; }
+#art-viewer button:is(:disabled, [aria-disabled="true"]) { opacity: .3; cursor: default; }
+#art-viewer button svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+#art-viewer button[data-action="close"] { margin-right: -10px; }
+#art-viewer button[data-action="prev"] { margin-left: -10px; }
+#art-viewer button[data-action="fit"] { margin: 0 -10px 0 8px; }
+#art-viewer .av-set { gap: 6px; }
+#art-viewer .av-counter { white-space: pre; word-spacing: 5px; }
+#art-viewer .av-percent { width: 4em; text-align: center; }
+#art-viewer .av-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: zoom-in;
+}
+#art-viewer .av-pannable { cursor: grab; }
+#art-viewer .av-pannable:active { cursor: grabbing; }
+#art-viewer .av-sheet { position: absolute; top: 0; left: 0; pointer-events: none; }
+#art-viewer .av-sheet img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  display: block;
+  object-fit: contain;
+}
+#art-viewer .av-status {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: white;
+}
+@media (hover: hover) {
+  #art-viewer button:enabled:not([aria-disabled="true"]):hover { opacity: .55; }
+}
+@media (max-width: 760px) {
+  #art-viewer #av-title { align-items: flex-start; flex-direction: column; gap: 4px; }
+  #art-viewer .av-project { font-size: 16px; }
+  #art-viewer .av-caption { font-size: 10px; }
+  #art-viewer .av-caption::before { content: none; }
+  #art-viewer .av-head { min-height: 74px; }
+  #art-viewer .av-set { gap: 0; }
+  #art-viewer .av-counter { word-spacing: 2px; }
+  #art-viewer .av-tools { font-size: 13px; }
+}
+@media (max-width: 390px) {
+  #art-viewer .av-tools button { width: 38px; }
+  #art-viewer button[data-action="fit"] { margin-left: 0; }
+}
+@media (max-height: 520px) {
+  #art-viewer :is(.av-head, .av-tools) { min-height: 46px; }
+  #art-viewer #av-title { padding: 4px 0; }
+}
