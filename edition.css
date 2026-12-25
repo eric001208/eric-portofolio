@@ -43,10 +43,6 @@
 .research + .spread { margin-top:clamp(65px,8vw,160px) }
 .research:not([open]) + .spread { margin-top:clamp(24px,3.5vw,62px) }
 /* Additional sheets. */
-.joint-study { display:grid; grid-template-columns:29% 1fr 1fr; gap:3.6vw; align-items:center }
-.joint-study .note { grid-template-columns:1fr }
-.joint-study .ica-locking { aspect-ratio:1.1; object-fit:cover; object-position:50% 100% }
-.joint-study .ica-joints { aspect-ratio:1.1; object-fit:cover; object-position:50% 60% }
 .arlington-library .opening figure { width:min(100%,max(520px,78svh)) }
 .house-between-garden .opening figure { width:min(100%,max(625px,95svh)) }
 .diagram-study .note,.fabrication .note,.long-house .note { display:block }
@@ -101,7 +97,6 @@
   .floor-head h2 { font-size:24px }
   .archive .filters { justify-content:space-between; margin:20px 0 -12px .8em; gap:0; font-size:14px }
   .research-text > div { gap:.35em }
-  .joint-study { grid-template-columns:minmax(0,1fr); row-gap:34px }
   .archive[data-filter="Photographs"] .plates { grid-template-columns:1fr }
   .archive[data-filter="Photographs"] .plates .enlarge { aspect-ratio:auto; display:block }
   .archive[data-filter="Photographs"] .plates img { position:static; height:auto }

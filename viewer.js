@@ -62,8 +62,8 @@
   function resize() {
     if (!dialog.open || !stage.clientWidth || !stage.clientHeight) return;
     const item = items[index];
-    const iw = activeImage?.naturalWidth || item.width;
-    const ih = activeImage?.naturalHeight || item.height;
+    const iw = item.frame?.width || activeImage?.naturalWidth || item.width;
+    const ih = item.frame?.height || activeImage?.naturalHeight || item.height;
     w = stage.clientWidth;
     h = stage.clientHeight;
     const fit = Math.min(w / iw, h / ih);
@@ -104,10 +104,13 @@
     zoom = 1;
     status.textContent = '';
     sheet.replaceChildren();
+    sheet.style.overflow = item.frame ? 'hidden' : '';
     const full = activeImage = new Image();
+    full.style.cssText = item.cropStyle;
     const preview = item.preview && item.preview !== item.src;
     if (preview) {
       const small = new Image();
+      small.style.cssText = item.cropStyle;
       small.alt = item.alt;
       small.src = item.preview;
       sheet.append(small);

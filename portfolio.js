@@ -15,9 +15,11 @@ function icon(name) {
 }
 function picture(im, size='46vw', eager=false) {
   const small = im.type==='Drawings' ? 960 : 840;
-  return `<img class="${im.id}" width="${im.width}" height="${im.height}" alt="${im.alt}"
-    src="${im.preview}" srcset="${im.small} ${small}w, ${im.preview} ${im.inline}w" sizes="(max-width: 760px) 95vw, ${size}"
+  const sources=`${im.small} ${small}w, ${im.preview} ${im.inline}w` + (im.frame ? `, ${im.src} ${im.width}w` : '');
+  const img=`<img class="${im.id}" width="${im.width}" height="${im.height}" alt="${im.alt}"${im.frame?` style="${im.cropStyle}"`:''}
+    src="${im.preview}" srcset="${sources}" sizes="(max-width: 760px) ${im.frame?'147vw':'95vw'}, ${size}"
     ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} draggable="false">`;
+  return im.frame ? `<span class="print-frame" style="aspect-ratio:${im.ratio}">${img}</span>` : img;
 }
 function caption(str) {
   return `<span class="caption">${str.replaceAll(' / ', '<span class="slash"> / </span>')}</span>`;
@@ -32,7 +34,7 @@ function scale(im) {
   return '<span class="scale" aria-label="Graphic scale, 40 feet"><span>0</span><span>10</span><span>20</span><span>40 FT</span></span>';
 }
 function figure(im, size, label=im.caption, eager=false, hidden=false) {
-  const ratio=(im.width/im.height).toFixed(5);
+  const ratio=im.ratio.toFixed(5);
   return `<figure data-medium="${im.type}" style="--ratio:${ratio}"${hidden?' hidden':''}>${imageButton(im,size,eager)}<figcaption>${caption(label)}${scale(im)}</figcaption></figure>`;
 }
 function sectionA(im) {
@@ -55,7 +57,8 @@ const order = n => (n + featured.length) % featured.length;
 const backToWork = i => featured[i] ? '#works/' + featured[i].id : '#works';
 const projectUrl = p => '#project/'+p.id;
 const textLink = (link, text) => `<a class="text-link" href="${link}">${text} ${icon('open')}</a>`;
-const emailLink = () => `<a href="mailto:rrff@upenn.edu" class="email">rrff@upenn.edu ${icon('open')}</a>`;
+const contactEmail='eric001208@gmail.com';
+const emailLink = () => `<a href="mailto:${contactEmail}" class="email">${contactEmail} ${icon('open')}</a>`;
 
 function overview() {
   return `<section class="showcase" aria-label="Selected works" aria-roledescription="carousel">
@@ -141,9 +144,9 @@ function projectIndex() {
 const filters = ['All','Drawings','Models','Renderings','Photographs'];
 // Each row shares a photographic baseline while retaining the entire frame.
 const archiveRows = {
-  Models:[[3,2,2],[3,4,3],[2],[3],[2,3]],
-  Renderings:[[3,2],[3],[2],[3,1],[1],[3]],
-  Drawings:[null,[3,3,1,3,1],[2,1,3,1,1,2],[2,2,2,1,1],[3,3,2,1],[2,2,1,1,1]]
+  Models:[[3,2,2],[3],null,[2],[2,2]],
+  Renderings:[[3,2],[3],[2],[3],null,[2]],
+  Drawings:[null,[3,3,1,2],[2,1,3,1,1,2],[2,2,1,1],[3,3,1],[2,1,1,1]]
 };
 function shelfPlates(filter,items,index) {
   const rows=archiveRows[filter]?.[index];
@@ -155,10 +158,9 @@ function shelfPlates(filter,items,index) {
   const content=rows.map(count=>{
     const row=items.slice(offset,offset+count);
     offset+=count;
-    const total=row.reduce((n,im)=>n+im.width/im.height,0);
+    const total=row.reduce((n,im)=>n+im.ratio,0);
     return `<div class="image-row">${row.map(im=>{
-      const ratio=im.width/im.height;
-      const size=Math.round(94*ratio/total)+'vw';
+      const size=Math.round(94*im.ratio/total*(im.frame?im.width/im.frame.width:1))+'vw';
       return figure(im,size);
     }).join('')}</div>`;
   }).join('');
@@ -202,7 +204,7 @@ const readingPlates = {
   'aau-callowhill':['aau-section-a','aau-bedroom'],
   'packaging-the-exhibition':['ica-landings','ica-stair'],
   'bubble-library':['library-entrance','library-reading'],
-  'fantova-nexus':['fantova-plan','fantova-pool'],
+  'fantova-nexus':['fantova-map','fantova-pool'],
   'arlington-library':['arlington-axon-02','arlington-plan-01'],
   'house-between-garden':['house-plan-01','house-plan-02'],
   'assembly':['assembly-interior','assembly-night']
@@ -226,20 +228,6 @@ function research(p) {
     </div>
   </details>`;
 }
-function chapterIndex(p) {
-  const links={
-    'aau-callowhill':[['section-study','Site'],['floor-study','Plans'],['interiors','Rooms'],['panel-study','Details'],['aau-models','Models']],
-    'packaging-the-exhibition':[['ica-process','Packaging'],['ica-diagrams','Diagrams'],['section-study','Sections'],['floor-plans','Plans'],['museum-tests','Models']],
-    'bubble-library':[['collages','Collage'],['floor-study','Plans'],['reading','Reading room'],['library-cuts','Sections'],['bubble-models','Models']],
-    'fantova-nexus':[['village','Village'],['fold-study','Roof studies'],['roofs','Court'],['slope-models','Models'],['rooms','Rooms']],
-    'arlington-library':[['panorama','Model'],['diagram-study','Site'],['floor-study','Plans'],['arlington-views','Atrium'],['bookcase','Section']],
-    'house-between-garden':[['floor-study','Plans'],['garden-views','Landing'],['long-house','Section'],['facing','Garden']]
-  }[p.id];
-  return links ? `<nav class="chapter-index" aria-label="Jump to a project chapter">
-    <span class="micro">${num(p.images.length)} images</span>
-    <div>${links.map(([target,label])=>`<button data-jump="${target}">${label}</button>`).join('')}</div>
-  </nav>` : '';
-}
 function project(i) {
   selected=i;
   const p=projects[i], next=projects[(i+1)%projects.length];
@@ -254,7 +242,6 @@ function project(i) {
       ${details(p)}
       ${figure(p.images[0],'58vw',p.images[0].caption,true)}
     </section>
-    ${chapterIndex(p)}
     ${research(p)}
     ${chapters[i](p.images)}
     <a class="next-project" href="${projectUrl(next)}">${rule}
@@ -293,20 +280,46 @@ function comparePlans(plans,descriptions,initial=0) {
     <div class="plan-stage" aria-live="polite">${plans.map((im,n)=>figure(im,'90vw',im.caption,false,n>0)).join('')}</div>
   </section>`;
 }
+// The first view is the original spread. Related views share its footprint.
+function views(label, slides, size, shortLabels=[]) {
+  const paired=Array.isArray(slides[0]);
+  const frames=slides.map(slide=>Array.isArray(slide)?slide:[slide]);
+  const first=frames[0][0], ratio=first.width/first.height;
+  return `<div class="views${paired?' paired':''}" role="group" aria-roledescription="carousel"
+      aria-label="${label}" data-first="${first.id}" data-at="0" style="--frame-ratio:${ratio}">
+    <div class="view-stage" aria-live="polite" aria-atomic="true">
+      ${frames.map((set,n)=>`<div class="view-frame" role="group" aria-label="${n+1} of ${frames.length}"${n?' hidden':''}>
+        ${set.map(im=>figure(im,size,shortLabels[n]||im.caption)).join('')}
+      </div>`).join('')}
+    </div>
+    <div class="view-controls">
+      <button data-turn="-1" aria-label="Previous view" title="Previous view">${icon('prev')}</button>
+      <span class="view-count"><span>01</span><i>/</i>${num(frames.length)}</span>
+      <button data-turn="1" aria-label="Next view" title="Next view">${icon('next')}</button>
+    </div>
+  </div>`;
+}
+function showView(group,index) {
+  const frames=[...group.querySelectorAll('.view-frame')];
+  const at=(index+frames.length)%frames.length;
+  const moveFocus=group.querySelector('.view-stage').contains(document.activeElement);
+  frames.forEach((frame,n)=>frame.hidden=n!==at);
+  group.dataset.at=at;
+  group.querySelector('.view-count span').textContent=num(at+1);
+  if(moveFocus) frames[at].querySelector('.enlarge').focus({preventScroll:true});
+}
+
 const chapters = [
-  ([,section,site,viaduct,profile,park,court,ground,second,third,eighth,common,bedroom,unitA,unitB,cutB,cutC,wall,tie,columns,undercroft,entry,landing,nolli])=>`<section class="spread section-study">
+  ([,section,site,viaduct,profile,park,court,ground,second,third,eighth,common,bedroom,unitA,unitB,cutB,cutC,wall,tie,landing,columns,undercroft,entry,nolli])=>`<section class="spread section-study">
       ${sectionA(section)}
       <div class="pair">
         ${note('From street to park','The viaduct runs nearly 24 feet above Callowhill Street. A broad stair climbs from the courtyard to the proposed park extension. Beneath the steps, a food court opens onto both the courtyard and the street.','Section','A')}
         <div class="site-study">${rule}<div><span class="micro">Site model</span><p>The rail viaduct follows the west and north edges of the site.</p>
-          <button class="read-plate" data-view="${nolli.id}">${icon('fit')} Nolli plan</button></div>${figure(site,'26vw')}</div>
+          <button class="read-plate" data-view="${nolli.id}">${icon('fit')} Nolli plan</button></div>${views('Site model',[site,viaduct,profile],'26vw',['Overview','Viaduct','Across the park'])}</div>
       </div>
     </section>
-    <section class="spread pair aau-site-models" aria-label="The viaduct in the city">
-      ${figure(viaduct)}${figure(profile)}
-    </section>
     <section class="spread pair outer-inner" aria-label="From the park and from the courtyard">
-      ${figure(park,'51vw')}${figure(court,'33vw')}
+      ${figure(park,'64vw')}${figure(court,'40vw')}
     </section>
     ${comparePlans([ground,second,third,eighth],[
       ['01','Food court','From Callowhill Street, a wide entrance leads into the oval court. The food counters turn to follow its edge beneath the public stair.'],
@@ -330,23 +343,21 @@ const chapters = [
       ${note('Behind the panels','A threaded rod reaches across the gap between the wall and the precast panel. One end meets the backing plate at the wall. The other fits into a channel cast into the panel.','Facade detail')}
       ${figure(wall,'35vw')}${figure(tie,'31vw')}
     </section>
-    <section class="spread aau-models" aria-label="The building on the viaduct">
-      <div class="pair">${figure(columns)}${figure(undercroft)}</div>
-      <div class="paired-views">${figure(entry,'32vw')}${figure(landing,'59vw')}</div>
-      ${note('At the landing','At the top of the stair, the two wings pull apart. From the park path, the courtyard comes into view.')}
-    </section>`,
-  ([,pull,unfold,lift,closed,exposed,locking,vertical,wrap,core,stack,joints,sections,stair,atrium,lower,middle,upper,elevation,roof,side,corner,landing,model])=>`
-    <section class="spread fabrication ica-process">
-      ${note('A box for a tape measure','The tape slides through a slot in the side. Open the flap and lift the lid, and the pieces that hold the reel in place come away with it.','Packaging study')}
-      <div class="trio">${figure(pull,'30vw')}${figure(unfold,'30vw')}${figure(lift,'30vw')}</div>
-    </section>
-    <section class="spread paired-study stair-tests">
-      ${note('A stair inside the box','In the next model the horizontal strips take on a second job. As they lock the uprights together, they make landings for a stair.','Stacked &amp; Packed')}
-      ${figure(closed,'31vw')}${figure(exposed,'31vw')}
-    </section>
-    <section class="spread diagram-study ica-diagrams">
-      ${note('Where the stair turns','In the stair study, a skin wraps the interlocking plates. In the museum drawings, the red line climbs the gallery wall, levels out at a landing and turns back on itself.','Assembly diagrams')}
-      <div class="trio">${[locking,vertical,wrap,core,stack,joints].map(im=>figure(im,'29vw')).join('')}</div>
+    <section class="spread final-model">${note('At the landing','At the top of the stair, the two wings pull apart. From the park path, the courtyard comes into view.')}${views('Physical model',[landing,columns,undercroft,entry],'64vw',['Physical model / 1:96','From the viaduct','Street elevation','Court entrance'])}</section>`,
+  ([,vertical,locking,wrap,core,stack,joints,sections,stair,atrium,lower,upper,corner,landing,model])=>`
+    <section class="spread joint-study" aria-label="From stair study to museum">
+      <div class="joint-row">
+        ${note('A floor that locks','A horizontal strip slides through the upright plates. It holds them together and gives the stair a place to turn.','01 / Stair study')}
+        ${figure(vertical,'21vw','Uprights')}
+        ${figure(locking,'21vw','Locking strip')}
+        ${figure(wrap,'21vw','Enclosure')}
+      </div>
+      <div class="joint-row">
+        ${note('Between the boxes','The galleries stack around the existing core. In red, the stair follows the gaps between them and turns at each landing.','02 / Museum')}
+        ${figure(core,'21vw','Existing core')}
+        ${figure(stack,'21vw','Galleries')}
+        ${figure(joints,'21vw','Stair and skin')}
+      </div>
     </section>
     <section class="spread section-study">
       ${figure(sections,'87vw')}
@@ -355,22 +366,16 @@ const chapters = [
         <div>${note('A vertical opening','A narrow opening carries daylight down through the stack. Bridges cross the void to reach the enclosed rooms.','Section','B')}${figure(atrium,'26vw')}</div>
       </div>
     </section>
-    <section class="spread trio floor-plans">
+    <section class="spread pair floor-plans">
       ${plan(lower,'02','Around the core','Second floor','Visitors pass the lifts on the way into the galleries. On either side of the plan, stairs turn along the outer walls.')}
-      ${plan(middle,'07','An inward turn','Seventh floor','The next flight turns into the room. A strip of floor opens up along the outside wall.')}
       ${plan(upper,'09','At the upper gallery','Ninth floor','The stairs now face each other across a single tall room. The landing at the far end opens onto a terrace.')}
-    </section>
-    <section class="spread wide ica-facade">${rule}${figure(elevation,'90vw')}</section>
-    <section class="spread paired-study museum-tests">
-      ${note('Taking the shell apart','The roof lifts off first. Removing the side wall opens a second view, across the floors to the narrow flights of stairs at the back.','Study model')}
-      ${figure(roof,'31vw')}${figure(side,'31vw')}
     </section>
     <section class="spread final-model">
       <div>${note('The stair in elevation','Narrow openings in the side wall follow the pitch of the stairs. The cutaway shows how each landing meets the edge of a gallery.')}
         <div class="details">${figure(corner,'15vw')}${figure(landing,'15vw')}</div></div>
       ${figure(model,'62vw')}
     </section>`,
-  ([,inside,outside,form,site,reading,lower,axon,interior,section,elevation,street,east,west])=>`
+  ([,inside,outside,form,site,reading,lower,axon,interior,section,elevation,street])=>`
     <section class="spread collages">
       <div class="paired-views">${figure(inside,'30vw')}${figure(outside,'61vw')}</div>
       <div class="study-text">${note('Drawing the edge','In the first collage, an opening in a dark room frames two readers. From the park, the same curve makes a pocket of shade along the path.','Early studies')}${figure(form,'58vw')}</div>
@@ -386,18 +391,24 @@ const chapters = [
     </section>
     <section class="spread wide library-cuts">${rule}${figure(section,'93vw')}
       <div class="paired-views">${figure(elevation)}${figure(street)}</div>
+    </section>`,
+  ([,map,village,geometry,structure,plan,section,model,terrace,pool,cover])=>`
+    <section class="spread village-study" aria-label="La Puebla de Fantova">
+      ${note('At the village edge','The retreat sits just beyond the last houses of La Puebla de Fantova. A path from the village slips between the two canopies and leads down to the court.','Site')}
+      <div class="map-pair">
+        ${figure(map,'42vw')}${figure(village,'50vw')}
+      </div>
     </section>
-    <section class="spread pair bubble-models" aria-label="Model studies at the park edge">${figure(east)}${figure(west)}</section>`,
-  ([,village,plan,geometry,structure,layers,model,terrace,pool,ground,canopy,room,studio,section,landscape])=>`
-    <section class="spread village">${figure(village,'81vw')}</section>
-    <section class="spread final-model">
-      ${note('At the village edge','Follow the long stair from the top of the plan. It leads straight to the court. To reach a room, turn off the main route and take a shorter flight up to its door.','Site plan')}
-      ${figure(plan,'62vw')}
+    <section class="spread fold-study" aria-label="Form and canopy diagrams">
+      <div>
+        ${note('From a cube to a canopy','A diagonal cut gives each piece a sloping face. Repeated around an opening, the faces form a folded roof. A second drawing pulls the roof apart to show how the panels sit on the frame.','Roof studies')}
+        ${figure(geometry,'40vw')}
+      </div>
+      ${figure(structure,'49vw')}
     </section>
-    <section class="spread fold-study">
-      <div>${note('A fold repeated','A crease divides each roof panel into two planes. As the panels turn around the court, the outer edge of the canopy opens into a fan.','Roof studies')}
-        ${figure(geometry,'48vw')}${figure(structure,'48vw')}</div>
-      ${figure(layers,'39vw')}
+    <section class="spread court-study" aria-label="Plan and section">
+      ${note('Down to the court','The main stair descends through the exhibition hall to the water. Shorter flights branch off to the rooms on either side.','Plan and section')}
+      <div>${figure(plan,'61vw')}${figure(section,'61vw')}</div>
     </section>
     <section class="spread pair roofs">
       <div><h2>Two roofs on the slope</h2>${rule}${figure(model)}</div>
@@ -406,42 +417,27 @@ const chapters = [
         <p>Two canopies fan out from the central hall. At the edge of the pool, daylight slips between the folded roof panels and falls across the steps.</p>
       </div>
     </section>
-    <section class="spread paired-views slope-models" aria-label="The model at eye level">
-      ${figure(ground,'41vw')}${figure(canopy,'49vw')}
-    </section>
-    <section class="spread rooms">
-      ${figure(room,'37vw')}
-      <div>${note('Rooms off the path','In the guest room, the wall turns between the table and the bed. In the studio a high window brings daylight across a long work surface.','Living and working')}
-        ${figure(studio,'51vw')}</div>
-    </section>
-    <section class="spread wide terrain">${rule}${figure(section,'93vw')}${figure(landscape,'93vw')}</section>`,
-  ([,model,a,b,c,first,second,third,exploded,atrium,landing,section,shelves,table,overview])=>`
-    <section class="spread panorama">${figure(model,'93vw')}</section>
+    <section class="spread wide terrain" aria-label="Physical model">
+      ${rule}${figure(cover,'93vw')}
+    </section>`,
+  m=>`<section class="spread panorama">${figure(m[1],'93vw')}</section>
     <section class="spread diagram-study">
       ${note('A lower threshold','The garden comes down to the sidewalk. Inside, the cut through the floors lets someone standing at the entrance see up to the reading tables.','Axonometric studies')}
-      <div class="trio">${[a,b,c].map(im=>figure(im,'30vw')).join('')}</div>
+      <div class="trio">${m.slice(2,5).map(im=>figure(im,'30vw')).join('')}</div>
     </section>
-    ${comparePlans([first,second,third])}
-    <section class="spread arlington-views">
-      ${figure(exploded,'36vw')}
-      <div>${figure(atrium,'53vw')}${figure(landing,'53vw')}</div>
-    </section>
-    <section class="spread bookcase">
-      <div class="study-text">${note('A bookcase three floors high','The shelves rise beside the stair. On each landing, the gap between them opens a view across the atrium.','Section','A')}${figure(section,'60vw')}</div>
-      <div class="paired-views">${figure(shelves,'26vw')}${figure(table,'26vw')}${figure(overview,'40vw')}</div>
+    ${comparePlans(m.slice(5,8))}
+    <section class="spread facing">
+      <div>${note('A bookcase three floors high','The shelves rise beside the stair. On each landing, the gap between them opens a view across the atrium.','Section','A')}${figure(m[8],'55vw')}</div>
+      ${views('Reading room model',[m[9],m[10]],'34vw',['Through the stacks','Reading table'])}
     </section>`,
-  ([,first,second,third,exploded,landing,long,cut,garden,short])=>`${comparePlans([first,second,third])}
-    <section class="spread garden-views">
-      ${figure(exploded,'34vw')}
-      <div>${note('Across the opening','On the upper floor a narrow passage runs beside the court. From the landing, the timber beams overhead lead the eye toward the next room.','Upper floor')}${figure(landing,'48vw')}</div>
-    </section>
+  m=>`${comparePlans(m.slice(1,4))}
     <section class="spread long-house">
-      ${note('Rooms at either end','From the street, the depth of the house is hard to judge. A cut along its length shows how the court gives the rooms on both floors another face to the outdoors.','Section A')}
-      ${figure(long,'93vw')}${figure(cut,'93vw')}
+      ${note('Rooms at either end','From the street, the depth of the house is hard to judge. A cut along its length shows how the court gives the rooms on both floors another face to the outdoors.','Section','A')}
+      ${figure(m[4],'93vw')}
     </section>
     <section class="spread facing">
-      ${figure(garden,'55vw')}
-      <div>${note('Along the garden','The stair projects into the side garden. In one cut, the steps fill the space beside the passage. A few feet farther along, the same space belongs to the garden.','Sections B and C')}${figure(short,'36vw')}</div>
+      ${figure(m[6],'55vw')}
+      <div>${note('Along the garden','The stair projects into the side garden. In one cut, the steps fill the space beside the passage. A few feet farther along, the same space belongs to the garden.','Sections B and C')}${figure(m[5],'36vw')}</div>
     </section>`,
   m=>`<section class="spread fabrication">
       ${note('From drawing to panel','A drawing lies beside a cut edge on the workshop floor. The same curve appears several times in the stack of panels, each layer set back a little from the one below.','Fabrication')}
@@ -490,6 +486,10 @@ function route() {
     const essay=main.querySelector('.research');
     if(essay) essay.open=state.open;
     if(state.floor!==undefined) main.querySelector(`button[data-floor="${state.floor}"]`)?.click();
+    main.querySelectorAll('.views').forEach(group=>{
+      const at=state.views?.[group.dataset.first];
+      if(at) showView(group,at);
+    });
     window.scrollTo(0,state.y);
   } else window.scrollTo(0,0);
 }
@@ -504,6 +504,7 @@ document.addEventListener('click',e=>{
   }
   history.replaceState({page:location.hash,y:window.scrollY,
     open:main.querySelector('.research')?.open,
+    views:Object.fromEntries([...main.querySelectorAll('.views')].map(group=>[group.dataset.first,+group.dataset.at])),
     floor:main.querySelector('button[data-floor][aria-pressed=true]')?.dataset.floor},'');
 });
 function selectProject(i) {
@@ -515,11 +516,9 @@ main.addEventListener('click',e=>{
   const button=e.target.closest('button');
   if(!button) return;
   const data=button.dataset;
-  if(data.jump) {
-    const target=main.querySelector('.spread.'+data.jump);
-    target.tabIndex=-1;
-    target.focus({preventScroll:true});
-    target.scrollIntoView({block:'start'});
+  if(data.turn){
+    const group=button.closest('.views');
+    showView(group,+group.dataset.at+Number(data.turn));
     return;
   }
   if(data.floor!==undefined) {
@@ -543,6 +542,16 @@ main.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(window.viewer?.isOpen() || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented) return;
+  const group=e.target.closest?.('.views');
+  if(group) {
+    const at=+group.dataset.at;
+    const step={ArrowLeft:at-1,ArrowRight:at+1,Home:0,End:group.querySelectorAll('.view-frame').length-1};
+    if(Object.hasOwn(step,e.key)){
+      e.preventDefault();
+      showView(group,step[e.key]);
+      return;
+    }
+  }
   if(e.target.matches?.('button[data-floor]')) {
     const buttons=[...e.target.closest('.floor-study').querySelectorAll('[data-floor]')];
     const at=buttons.indexOf(e.target), count=buttons.length;
@@ -562,17 +571,31 @@ document.addEventListener('keydown',e=>{
     } else if(/^[1-4]$/.test(e.key)) selectProject(Number(e.key)-1);
   } else if(e.key==='Escape') location.hash=mode==='project' && !featured[selected]?'#index':backToWork(selected);
 });
-// Keep vertical scrolling and browser zoom available over the cover.
-let startTouch=null;
+// Horizontal swipes turn a view. Vertical gestures and pinch zoom remain native.
+let startTouch=null,swiped=null;
 main.addEventListener('pointerdown',e=>{
-  startTouch=e.pointerType==='touch' && e.isPrimary && e.target.closest('.hero') ? e : null;
+  swiped=null;
+  startTouch=e.pointerType==='touch' && e.isPrimary && e.target.closest('.hero,.view-stage') ? e : null;
 });
 main.addEventListener('pointerup',e=>{
   if(!startTouch || startTouch.pointerId!==e.pointerId) return;
   const dx=e.clientX-startTouch.clientX, dy=e.clientY-startTouch.clientY;
+  const target=startTouch.target.closest('.hero,.view-stage');
   startTouch=null;
-  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) selectProject(selected+(dx<0?1:-1));
+  if(!target || Math.abs(dx)<=42 || Math.abs(dx)<=Math.abs(dy)*1.5) return;
+  const step=dx<0?1:-1;
+  swiped=target;
+  const group=target.closest('.views');
+  if(group) showView(group,+group.dataset.at+step);
+  else selectProject(selected+step);
 });
+main.addEventListener('click',e=>{
+  if(swiped && e.detail && swiped.contains(e.target)) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }
+  swiped=null;
+},true);
 main.addEventListener('pointercancel',()=>{startTouch=null;});
 if('scrollRestoration' in history) history.scrollRestoration='manual';
 window.addEventListener('hashchange',route);
