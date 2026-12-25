@@ -1,6 +1,6 @@
-# Haochuan Feng · Architecture
+# Haochuan Feng Architecture
 
-[Selected Works](https://eric001208.github.io/eric-portfolio/) · [Image Archive](https://eric001208.github.io/eric-portfolio/#archive) · [About & Contact](https://eric001208.github.io/eric-portfolio/#about)
+[Selected Works](https://eric001208.github.io/haochuan-feng-architecture/) · [Image Archive](https://eric001208.github.io/haochuan-feng-architecture/#archive) · [About & Contact](https://eric001208.github.io/haochuan-feng-architecture/#about)
 
 A portfolio of architecture and interior design projects, with drawings, models, renderings and research notes.
 

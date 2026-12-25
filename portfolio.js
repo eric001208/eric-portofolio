@@ -482,7 +482,7 @@ function route() {
     else a.removeAttribute('aria-current');
   });
   navigation.querySelector('[data-page="works"]').href=backToWork(selected);
-  document.title=title+' — Haochuan Feng';
+  document.title=title==='Selected Works'?'Haochuan Feng Architecture':title+' — Haochuan Feng Architecture';
   document.body.dataset.mode=mode;
   main.focus({preventScroll:true});
   const state=history.state;
