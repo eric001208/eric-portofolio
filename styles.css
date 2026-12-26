@@ -89,7 +89,7 @@ body[data-mode="works"] {
 .diagram { align-self:end; grid-area:3/1/5/2; display:grid; width:100%; padding-top:25px; cursor:zoom-in; grid-template-rows:auto var(--capt) }
 .trace { display:block; overflow:hidden; height:clamp(100px,min(19svh,13vw),245px); width:100% }
 .trace img { height:100%; object-fit:cover; object-position:center 61% }
-.trace :is(.fantova-section,.library-section,.ica-sections,.stack-exploded) { object-fit:contain; object-position:left bottom }
+.trace :is(.fantova-section,.library-section,.ica-sections,.stack-locking) { object-fit:contain; object-position:left bottom }
 .trace .ica-sections { max-height:15svh; margin-top:auto }
 .credit,.hero-credit,.hero-credit button,.pager,.folio { display:flex; align-items:center }
 .credit { justify-content:space-between }

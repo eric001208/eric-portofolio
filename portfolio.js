@@ -144,9 +144,9 @@ function projectIndex() {
 const filters = ['All','Drawings','Models','Renderings','Photographs'];
 // Each row shares a photographic baseline while retaining the entire frame.
 const archiveRows = {
-  Models:[[3,2,2],[1,4,1,4,3,2],[3],null,[2],[2,2]],
+  Models:[[3,2,2],[1,4,4,2],[3],null,[2],[2,2]],
   Renderings:[[3,2],null,[3],[2],[3],null,[2]],
-  Drawings:[null,[3,1,3,1,2,2],[3,1,2],[2,1,3,1,1,2],[2,2,1,1],[3,3,1],[2,1,1,1]]
+  Drawings:[null,[3],[3,1,2],[2,1,3,1,1,2],[2,2,1,1],[3,3,1],[2,1,1,1]]
 };
 function shelfPlates(filter,items,index) {
   const rows=archiveRows[filter]?.[index];
@@ -202,7 +202,7 @@ const escapeText = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replace
 // Each paragraph opens the relevant original at full resolution in this project's gallery.
 const readingPlates = {
   'aau-callowhill':['aau-section-a','aau-bedroom'],
-  'stacked-and-packed':['pack-diagram','stack-exploded'],
+  'stacked-and-packed':['pack-06','stack-left'],
   'packaging-the-exhibition':['ica-landings','ica-stair'],
   'bubble-library':['library-entrance','library-reading'],
   'fantova-nexus':['fantova-map','fantova-pool'],
@@ -345,24 +345,16 @@ const chapters = [
       ${figure(wall,'35vw')}${figure(tie,'31vw')}
     </section>
     <section class="spread final-model">${note('At the landing','At the top of the stair, the two wings pull apart. From the park path, the courtyard comes into view.')}${views('Physical model',[landing,columns,undercroft,entry],'64vw',['Physical model / 1:96','From the viaduct','Street elevation','Court entrance'])}</section>`,
-  ([,object,container,cut,closed,pull,release,open,shell,diagram,supports,lift,unfold,lower,separate,halves,base,vertical,locking,wrap,exploded,axon,section,planA,planB,left,right])=>`
+  ([,closed,pull,open,shell,lift,unfold,separate,halves,left,right,vertical,locking,wrap])=>`
     <section class="spread package-study" aria-label="Packaging study">
       ${note('A tape measure','The tape measure is used to divide the container into segments geometrically, then join those segments physically.','01 / Packaging study')}
-      <div class="package-drawings">
-        ${[object,container,cut].map(im=>figure(im,'29vw')).join('')}
-      </div>
-      <div class="package-steps">
-        ${[closed,pull,release,open].map(im=>figure(im,'22vw')).join('')}
-      </div>
-      <div class="package-shell">
-        ${figure(shell,'57vw')}${figure(diagram,'30vw')}
-      </div>
-      <div class="package-steps">
-        ${[supports,lift,unfold,lower].map(im=>figure(im,'22vw')).join('')}
-      </div>
-      <div class="package-parts">
-        ${figure(separate,'22vw')}${figure(halves,'34vw')}${figure(base,'34vw')}
-      </div>
+      ${[[closed,pull,open,shell],[lift,unfold,separate,halves]].map(steps=>`
+        <div class="package-steps">
+          ${steps.map((im,n)=>figure(im,n===3?'31vw':'21vw')).join('')}
+        </div>`).join('')}
+    </section>
+    <section class="spread pair stair-halves" aria-label="Physical model section">
+      ${figure(left,'45vw')}${figure(right,'45vw')}
     </section>
     <section class="spread joint-study" aria-label="Stair study">
       <div class="joint-row">
@@ -371,18 +363,6 @@ const chapters = [
         ${figure(locking,'21vw','Locking strip')}
         ${figure(wrap,'21vw','Enclosure')}
       </div>
-    </section>
-    <section class="spread stair-assembly" aria-label="Construction drawings">
-      ${figure(exploded,'64vw')}
-      <div class="stair-plans">
-        ${figure(planA,'27vw','Plan 01')}${figure(planB,'27vw','Plan 02')}
-      </div>
-    </section>
-    <section class="spread pair stair-sections" aria-label="Enclosure and section">
-      ${figure(axon,'35vw','Enclosure')}${figure(section,'35vw','Section')}
-    </section>
-    <section class="spread pair stair-halves" aria-label="Physical model section">
-      ${figure(left,'45vw')}${figure(right,'45vw')}
     </section>`,
   ([,core,stack,joints,sections,stair,atrium,lower,upper,corner,landing,model])=>`
     <section class="spread joint-study" aria-label="Museum assembly">
