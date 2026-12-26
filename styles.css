@@ -80,6 +80,10 @@ body[data-mode="works"] {
 .hero { display:block; grid-area:1 / 2 / 4 / 3; overflow:hidden; position:relative; background:#f4f4f2; touch-action:pan-y pinch-zoom }
 .hero img { object-fit:cover; position:absolute; inset:0; height:100%; transition:transform .85s cubic-bezier(.18,.55,.25,1) }
 .hero img.aau-street { object-position:50% 37% }
+.hero img.charcoal-stair { object-position:50% 61% }
+@media (min-width:761px) {
+  .showcase:has([data-id="stacked-and-packed"]) { min-height:calc(max(var(--frame), 35vw) + var(--capt)) }
+}
 .hero img.library-entrance { object-position:50% 60% }
 .hero img.fantova-court { object-position:50% 46% }
 .hero img.ica-street { object-position:50% 27% }
@@ -89,7 +93,7 @@ body[data-mode="works"] {
 .diagram { align-self:end; grid-area:3/1/5/2; display:grid; width:100%; padding-top:25px; cursor:zoom-in; grid-template-rows:auto var(--capt) }
 .trace { display:block; overflow:hidden; height:clamp(100px,min(19svh,13vw),245px); width:100% }
 .trace img { height:100%; object-fit:cover; object-position:center 61% }
-.trace :is(.fantova-section,.library-section,.ica-sections,.stack-locking) { object-fit:contain; object-position:left bottom }
+.trace :is(.fantova-section,.library-section,.ica-sections,.charcoal-shell) { object-fit:contain; object-position:left bottom }
 .trace .ica-sections { max-height:15svh; margin-top:auto }
 .credit,.hero-credit,.hero-credit button,.pager,.folio { display:flex; align-items:center }
 .credit { justify-content:space-between }

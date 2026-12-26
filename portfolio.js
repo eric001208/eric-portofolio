@@ -146,7 +146,7 @@ const filters = ['All','Drawings','Models','Renderings','Photographs'];
 const archiveRows = {
   Models:[[3,2,2],[1,4,4,2],[3],null,[2],[2,2]],
   Renderings:[[3,2],null,[3],[2],[3],null,[2]],
-  Drawings:[null,[3],[3,1,2],[2,1,3,1,1,2],[2,2,1,1],[3,3,1],[2,1,1,1]]
+  Drawings:[null,null,[3,1,2],[2,1,3,1,1,2],[2,2,1,1],[3,3,1],[2,1,1,1]]
 };
 function shelfPlates(filter,items,index) {
   const rows=archiveRows[filter]?.[index];
@@ -202,7 +202,7 @@ const escapeText = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replace
 // Each paragraph opens the relevant original at full resolution in this project's gallery.
 const readingPlates = {
   'aau-callowhill':['aau-section-a','aau-bedroom'],
-  'stacked-and-packed':['pack-06','stack-left'],
+  'stacked-and-packed':['charcoal-shell','charcoal-left'],
   'packaging-the-exhibition':['ica-landings','ica-stair'],
   'bubble-library':['library-entrance','library-reading'],
   'fantova-nexus':['fantova-map','fantova-pool'],
@@ -345,7 +345,7 @@ const chapters = [
       ${figure(wall,'35vw')}${figure(tie,'31vw')}
     </section>
     <section class="spread final-model">${note('At the landing','At the top of the stair, the two wings pull apart. From the park path, the courtyard comes into view.')}${views('Physical model',[landing,columns,undercroft,entry],'64vw',['Physical model / 1:96','From the viaduct','Street elevation','Court entrance'])}</section>`,
-  ([,closed,pull,open,shell,lift,unfold,separate,halves,left,right,vertical,locking,wrap])=>`
+  ([,closed,pull,open,shell,lift,unfold,separate,halves,left,right])=>`
     <section class="spread package-study" aria-label="Packaging study">
       ${note('A tape measure','The tape measure is used to divide the container into segments geometrically, then join those segments physically.','01 / Packaging study')}
       ${[[closed,pull,open,shell],[lift,unfold,separate,halves]].map(steps=>`
@@ -353,15 +353,10 @@ const chapters = [
           ${steps.map((im,n)=>figure(im,n===3?'31vw':'21vw')).join('')}
         </div>`).join('')}
     </section>
-    <section class="spread pair stair-halves" aria-label="Physical model section">
-      ${figure(left,'45vw')}${figure(right,'45vw')}
-    </section>
-    <section class="spread joint-study" aria-label="Stair study">
-      <div class="joint-row">
-        ${note('A floor that locks','A horizontal strip slides through the upright plates. It holds them together and gives the stair a place to turn.','02 / Stair study')}
-        ${figure(vertical,'21vw','Uprights')}
-        ${figure(locking,'21vw','Locking strip')}
-        ${figure(wrap,'21vw','Enclosure')}
+    <section class="spread stair-study" aria-label="Stair study">
+      ${note('A floor that locks','A horizontal strip slides through the upright plates. It holds them together and gives the stair a place to turn.','02 / Stair study')}
+      <div class="pair stair-halves">
+        ${figure(left,'45vw')}${figure(right,'45vw')}
       </div>
     </section>`,
   ([,core,stack,joints,sections,stair,atrium,lower,upper,corner,landing,model])=>`

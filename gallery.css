@@ -25,27 +25,27 @@
 .site-study .views { align-self:start }
 .site-study .views figure { margin-top:0 }
 /* Stacked & Packed. Keep the opening sequence visible as a contact sheet. */
-.package-study { display:grid; gap:clamp(32px,4.6vw,92px) }
-.package-study .note { display:block }
-.package-study .note > div { display:grid; grid-template-columns:24% 1fr 1.22fr; gap:3.6vw; align-items:baseline }
-.package-study .note p { margin:0 }
+:is(.package-study,.stair-study) { display:grid; gap:clamp(32px,4.6vw,92px) }
+:is(.package-study,.stair-study) .note { display:block }
+:is(.package-study,.stair-study) .note > div { display:grid; grid-template-columns:24% 1fr 1.22fr; gap:3.6vw; align-items:baseline }
+:is(.package-study,.stair-study) .note p { margin:0 }
 .package-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr); gap:1.55vw; align-items:start }
 .stair-halves { gap:1.55vw }
-.stacked-and-packed .joint-study { margin-top:clamp(36px,4.6vw,92px) }
+
 @media (min-width:761px) and (max-width:950px) {
   .strip .thumb { aspect-ratio:1 }
   .strip .item { gap:.9vw }
 }
 @media (max-width:760px) {
-  .package-study .note > div { display:block }
-  .package-study .note p { margin-top:16px }
+  :is(.package-study,.stair-study) .note > div { display:block }
+  :is(.package-study,.stair-study) .note p { margin-top:16px }
   .package-steps { grid-template-columns:repeat(10,minmax(0,1fr)); gap:24px 2.4vw }
   .package-steps figure { grid-column:span 5 }
   .package-steps figure:nth-child(3) { grid-column:span 4 }
   .package-steps figure:last-child { grid-column:span 6 }
   .stair-halves { gap:36px }
 }
-/* The stair and museum each have a row of assembly diagrams. */
+/* Museum assembly diagrams. */
 .joint-study { --seam:clamp(14px,2.35vw,44px); display:grid; gap:clamp(36px,3.9vw,74px) }
 .joint-row { display:grid; grid-template-columns:24% repeat(3,minmax(0,1fr)); gap:var(--seam); align-items:end }
 .joint-row .note { align-self:center; display:block }
